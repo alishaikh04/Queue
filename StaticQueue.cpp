@@ -1,91 +1,100 @@
 #include <iostream>
 using namespace std;
 
-#define size 10
+#define totalcapacity 10
 
-int rear = 0;
 int front = 0;
-int currentsize = 0;
-int arr[size];
+int rear = -1;
+int size = 0;
+int arr[totalcapacity];
 
-void EnQueue (int value)
+void enQueue(int value)
 {
-    if (currentsize == size)
+    if (rear == totalcapacity - 1)
     {
-        cout << "Queue is fulled." << endl;
+        cout << "Queue Overflow." << endl;
         return;
     }
-
-  arr[rear] = value;
-  rear++;
-  currentsize++;
-
+    arr[++rear] = value;
+    size++;
+    cout << "Data Pushed..." << endl;
 }
 
-void DeQueue ()
+void deQueue()
 {
-    if (currentsize == 0)
+    if (size == 0)        
     {
-        cout << "Queue is empty." << endl;
+        cout << "Queue Underflow." << endl;
         return;
     }
-
-    arr[front];
-    front++;
-    currentsize--;
- 
+    front++;                
+    size--;                
+    cout << "Data Popped." << endl;
 }
 
-void display () 
+void frontElement()
 {
-    int index = front;
-    for (int i = 0; i < currentsize; i++)
+    if (size == 0)
     {
-        cout << arr[index] << "  ";
-        index = (index + 1) % size;
+        cout << "Queue Underflow." << endl;
+        return;
+    }
+    cout << "FRONT ELEMENT: " << arr[front] << endl; 
+}
+
+void display()
+{
+    for (int i = front; i <= rear; i++)  
+    {
+        cout << arr[i] << " ";
     }
     cout << endl;
 }
 
+int main()
+{
 
-int main ()
- {
-     int number, value;
+    int num, value;
 
-      while (true)
-       {
-         cout << "1.To enQueue the value." << endl;
-         cout << "2.To deQueue the value." << endl;
-         cout << "3.Display complete table." << endl; 
-         cout << "4. Exit." << endl;
+    while (true)
+    {
+        cout << endl;
+        cout << "1. EnQueue Value." << endl;
+        cout << "2. DeQueue Value." << endl;
+        cout << "3. Display." << endl;
+        cout << "4. Front Element." << endl;
+        cout << "5. Exit." << endl << endl;
 
-         cin >> number;
+        cin >> num;
 
-         if (number == 1)
-         {
-            cout << "Insert value.";
-            cin >> value; 
-             EnQueue(value);
-         }
-
-         else if (number == 2)
-          {
-            DeQueue();
-             cout << "DeQueue The Value Successfully. " << endl;
-          }
-
-          else if (number == 3) 
-          {
+        if (num == 1)
+        {
+            cout << "Enter Data: ";
+            cin >> value;
+            enQueue (value);
+        }
+        else if (num == 2)
+        {
+            deQueue ();
+        }
+        else if (num == 3)
+        {
             display();
-          }
-          else if (number == 4)
-          {
-            cout << " Exited Successfully." << endl;
-          }
-          else  {
-             cout << "Enter Correct Choice." << endl;
-          }
-       }
-        
-       return 0;
- }
+        }
+        else if (num == 4)
+        {
+            frontElement();
+        }
+        else if (num == 5)
+        {
+            cout << "Exited Successfully." << endl;
+            break;
+        }
+        else
+        {
+            cout << "Enter Correct Choice." << endl;
+        }
+    }
+
+    return 0;
+}
